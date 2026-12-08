@@ -183,6 +183,8 @@ fn time_control_example() {
 }
 ```
 
+Use `time.advance_ledgers(count, seconds_per_ledger)` to skip several ledgers in one call. Pass `0` seconds per ledger to test storage TTL independently of the timestamp. The [temporary-storage integration test](tests/storage_ttl.rs) verifies that a value is readable on its final live ledger and disappears on the next ledger.
+
 ### 5. `BasicFixture` (`soroban_test_suite::fixtures`)
 
 Create a reusable fixture containing an `admin` account and `N` user accounts:

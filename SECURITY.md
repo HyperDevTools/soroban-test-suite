@@ -9,6 +9,10 @@ Security updates are released for the following versions of `soroban-test-suite`
 | 0.1.x   | :white_check_mark: |
 | < 0.1.0 | :x:                |
 
+## Soroban SDK 21 test builds
+
+Rust CI uses stable Rust and the serial `curve25519-dalek` backend. With the SDK 21 dependency tree, this avoids the AVX-512 backend affected by [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620.html). Use stable Rust for local tests, or select the serial backend when building on nightly until the SDK dependency can be upgraded.
+
 ## Reporting a Vulnerability
 
 If you discover a security vulnerability in `soroban-test-suite`, please report it privately so maintainers can investigate and ship a fix before public disclosure.
